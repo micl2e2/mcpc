@@ -714,8 +714,10 @@ _wait_conn (void *args)
 	  last_read = ch;
 	  if (rbuf_p - rbuf >= (ptrdiff_t) rbuf_cap)
 	    {
+	      size_t oldcap = rbuf_cap;
 	      rbuf_cap += rbuf_cap;
 	      rbuf = mcpc_realloc (rbuf, rbuf_cap);
+	      rbuf_p = rbuf + oldcap;
 	    }
 	}
 
