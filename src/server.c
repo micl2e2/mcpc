@@ -1632,7 +1632,13 @@ handle_inone (mcpc_server_t *sv, const char *const rbuf, size_t nread, mcpc_sock
   char8_t *methodname = alloca (methodname_q_len + 1);
   int32_t methodname_len = mjson_get_string ((const char *) methodname_q, methodname_q_len, "$",
 					     (char *) methodname, methodname_q_len);
-  bug_if (methodname_len == 0);
+  if (methodname_len <= 0)
+    {
+      // mjson_get_string returns 0 for "" and -1 for an escape it cannot decode;
+      // neither can name a registered method, and both are client input.
+      jsonrpc_return_error (&r, JSONRPC_ERROR_NOT_FOUND, "method not found", NULL);
+      goto output_res;
+    }
   methodname[methodname_len] = 0;
 
   mcpc_metho_t handle_what = MCPC_METHO_UNKNOWN;	// nothing
