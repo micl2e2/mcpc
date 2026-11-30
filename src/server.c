@@ -1604,7 +1604,7 @@ handle_inone (mcpc_server_t *sv, const char *const rbuf, size_t nread, mcpc_sock
 {
   bool noreply = false;
   tuflog_d ("rbuf:%.*s", nread, rbuf);
-  struct jsonrpc_request r;
+  struct jsonrpc_request r = {0};
   r.ctx = &jsonrpc_default_context;
   r.frame = rbuf;
   r.frame_len = (int) nread;
